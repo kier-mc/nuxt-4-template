@@ -1,15 +1,24 @@
 {
-    // Disable the default formatter, use eslint instead
+    // Indentation
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+
+    // Disable native format on save and run ESLint and Stylistic
     "prettier.enable": false,
     "editor.formatOnSave": false,
-
-    // Auto fix
     "editor.codeActionsOnSave": {
         "source.fixAll.eslint": "explicit",
+        "source.fixAll.stylelint": "explicit",
         "source.organizeImports": "never"
     },
 
-    // Silent the stylistic rules in you IDE, but still auto fix them
+    // Disable default CSS validators, handle via Stylistic
+    "css.validate": false,
+    "less.validate": false,
+    "scss.validate": false,
+
+    // Silence Stylistic rules that are automatically fixable
     "eslint.rules.customizations": [
         { "rule": "style/*", "severity": "off" },
         { "rule": "format/*", "severity": "off" },
@@ -23,7 +32,7 @@
         { "rule": "*semi", "severity": "off" }
     ],
 
-    // Enable eslint for all supported languages
+    // Enable ESLint for all supported files
     "eslint.validate": [
         "javascript",
         "javascriptreact",
@@ -40,13 +49,52 @@
         "graphql"
     ],
 
-    // Enable stylelint validation
+    // Enable Stylelint validation
     "stylelint.validate": ["css", "scss", "vue"],
 
-    // Enable VSCode language features for SCSS files
+    "stylelint.rules.customizations": [
+        // Silence rules that are automatically fixable
+        { "rule": "@stylistic/*", "severity": "off" },
+        { "rule": "order/*", "severity": "off" },
+        { "rule": "logical-css/*", "severity": "off" },
+        { "rule": "*-empty-line-before", "severity": "off" },
+        { "rule": "*-notation", "severity": "off" },
+        { "rule": "*-case", "severity": "off" },
+        { "rule": "*-quotes", "severity": "off" },
+        { "rule": "*-no-vendor-prefix", "severity": "off" },
+        { "rule": "*-whitespace-inside", "severity": "off" },
+        { "rule": "color-hex-length", "severity": "off" },
+        { "rule": "length-zero-no-unit", "severity": "off" },
+        { "rule": "shorthand-property-no-redundant-values", "severity": "off" },
+        { "rule": "declaration-block-no-duplicate-properties", "severity": "off" },
+        { "rule": "declaration-block-no-redundant-longhand-properties", "severity": "off" },
+        { "rule": "function-calc-no-unspaced-operator", "severity": "off" },
+        { "rule": "scss/at-else-*", "severity": "off" },
+        { "rule": "scss/at-if-closing-brace-*", "severity": "off" },
+        { "rule": "scss/*-parentheses*", "severity": "off" },
+        { "rule": "scss/dollar-variable-colon-*", "severity": "off" },
+        { "rule": "defensive-css/no-list-style-none", "severity": "off" },
+        { "rule": "defensive-css/require-dynamic-viewport-height", "severity": "off" },
+        { "rule": "defensive-css/require-grid-minmax", "severity": "off" },
+
+        // Maintain visibility for rules that are not automatically fixable
+        { "rule": "@stylistic/max-line-length", "severity": "default" },
+        { "rule": "@stylistic/scss/max-line-length", "severity": "default" }
+    ],
+
+    // Manual "Format Document" runs Stylelint instead of the built-in CSS formatter
+    "[css]": {
+        "editor.defaultFormatter": "stylelint.vscode-stylelint"
+    },
     "[scss]": {
-        "editor.defaultFormatter": "vscode.css-language-features",
-        "editor.formatOnSave": true,
-        "files.insertFinalNewline": true
+        "editor.defaultFormatter": "stylelint.vscode-stylelint"
+    },
+
+    // YAML (including Markdown frontmatter) requires two-space indentation
+    "[yaml]": {
+        "editor.tabSize": 2
+    },
+    "[markdown]": {
+        "editor.tabSize": 2
     }
 }
