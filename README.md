@@ -23,12 +23,12 @@ Ready for extension, as required.
 
 ### Linting/Formatting
 Vue/TS files are covered by Antfu's ESLint config, with a few settings adjusted to my personal preferences.
-SCSS/CSS files are covered by Stylelint, using `stylelint-config-recommended-scss` and `stylelint-config-recommended-vue` as sensible default rulesets.
+SCSS/CSS files are covered by Stylelint, using `stylelint-config-standard-scss` and `stylelint-config-recommended-vue` as sensible default rulesets.
 Formatting is handled through `@stylistic/stylelint-plugin`.
 
 Additional linters are also included to help you to write better code:
 - CSS [Logical properties/values](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) are enforced via `stylelint-plugin-logical-css`.
-- Certain [defensive CSS principles](https://defensivecss.dev/) are enforced via `styleline-plugin-defensive-css`.
+- Certain [defensive CSS principles](https://defensivecss.dev/) are enforced via `stylelint-plugin-defensive-css`.
 - CSS logical property order is enforced via `stylelint-config-clean-order`.
 - HTML accessibility best practices are enforced via `eslint-plugin-vuejs-accessibility`.
 
@@ -58,15 +58,15 @@ Includes an example component test and an example server-route test.
 ## Configuration
 At the root folder:
 
-- `.eslint.config.mjs` to configure linting/styling preferences.
+- `eslint.config.mjs` to configure linting/styling preferences.
     - Works out of the box with the VSCode ESLint plugin.
     - [Options](https://eslint-config.antfu.me/configs).
-- `.nuxt.config.ts` to configure Nuxt/Vue/Vite.
+- `nuxt.config.ts` to configure Nuxt/Vue/Vite.
     - [Options](https://nuxt.com/docs/api/nuxt-config).
 - `stylelint.config.js` to configure Stylelint.
     - Works out of the box with the VSCode Stylelint plugin.
     - [Options](https://stylelint.io/user-guide/configure).
-- `.vitest.config.ts` to configure Vitest.
+- `vitest.config.ts` to configure Vitest.
     - [Options](https://vitest.dev/config/).
 
 ## Testing Strategy
