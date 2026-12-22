@@ -14,6 +14,14 @@ export default antfu(
             "antfu/if-newline": "off",
             "no-console": "warn",
             "symbol-description": "off",
+            // Safari drops list semantics under `list-style: none`, so `role="list"` restores them.
+            "vue-a11y/no-redundant-roles": [
+                "error",
+                {
+                    ol: ["list"],
+                    ul: ["list"],
+                },
+            ],
         },
         stylistic: {
             indent: 4,
